@@ -1,0 +1,8 @@
+.uniBuilderContextMenu__inner .uniContextMenu ul li {
+    padding: 12px 14px !important;
+
+    &[aria-disabled="true"] {
+        display: none !important;
+    }
+}
+

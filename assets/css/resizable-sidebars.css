@@ -1,0 +1,72 @@
+/* =====================================================
+   Resizable Sidebars – CSS overrides for Builderius Builder
+   ===================================================== */
+
+/* --- Left panel container override ------------------- */
+[data-resize-left] {
+  width: var(--resize-left-w) !important;
+  max-width: none !important;
+  min-width: var(--resize-left-w) !important;
+  flex: 0 0 var(--resize-left-w) !important;
+}
+
+/* --- Right panel container override ------------------ */
+[data-resize-right] {
+  width: var(--resize-right-w) !important;
+  max-width: var(--resize-right-w) !important;
+  min-width: var(--resize-right-w) !important;
+}
+
+/* --- Canvas (iframe panel) override ------------------ */
+.uniIframePanel[data-resize-canvas] {
+  margin-right: var(--resize-right-w) !important;
+  width: calc(100% - var(--resize-right-w)) !important;
+}
+
+/* --- Shared resize handle base ----------------------- */
+.resize-handle-left,
+.resize-handle-right {
+  position: absolute;
+  top: 0;
+  width: 11px;
+  height: 100%;
+  cursor: ew-resize;
+  background: transparent;
+  z-index: 9999;
+}
+
+.resize-handle-left  { right: -5px; }
+.resize-handle-right { left: -5px; }
+
+/* Thin 3 px visible line – centered inside the grab zone */
+.resize-handle-left::after,
+.resize-handle-right::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 100%;
+  transition: background-color 0.15s ease;
+}
+
+.resize-handle-left:hover::after,
+.resize-handle-left.active::after,
+.resize-handle-right:hover::after,
+.resize-handle-right.active::after {
+  background-color: var(--accent-normal);
+}
+
+/* --- Drag state on body ------------------------------ */
+body.sidebar-resizing {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  cursor: ew-resize !important;
+}
+
+body.sidebar-resizing [data-resize-left],
+body.sidebar-resizing .uniIframePanel,
+body.sidebar-resizing [data-resize-right] {
+  transition: none !important;
+}
